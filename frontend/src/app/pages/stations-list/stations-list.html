@@ -1,0 +1,70 @@
+<div class="stations-container">
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Rechercher par nom ou département..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+    />
+  </div>
+
+  <div class="stations-grid">
+    <a
+      *ngFor="let station of filteredStations | slice:0:displayedCount"
+      [routerLink]="['/station', station.idStation]"
+      class="station-card-link"
+    >
+      <div class="station-card">
+        <div class="card-content">
+          <div class="station-header">
+            <div class="station-info">
+              <div
+                class="station-icon"
+                [ngClass]="{
+                  'bg-red': (getStats(station.idStation).moyenne ?? 0) >= 35,
+                  'bg-orange': (getStats(station.idStation).moyenne ?? 0) >= 25 && (getStats(station.idStation).moyenne ?? 0) < 35,
+                  'bg-blue': (getStats(station.idStation).moyenne ?? 0) < 25
+                }"
+              >
+                🌦️
+              </div>
+              <div>
+                <p class="station-location">
+                  {{ station.departement?.nom }} / {{ station.nom }}
+                </p>
+                <h3>{{ station.nom }}</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <p class="metric-label">Température moyenne</p>
+              <p class="metric-value">
+                {{ getStats(station.idStation).moyenne ?? '--' }} °C
+              </p>
+            </div>
+            <div class="metric-box">
+              <p class="metric-label">Température minimale</p>
+              <p class="metric-value">
+                {{ getStats(station.idStation).min ?? '--' }} °C
+              </p>
+            </div>
+            <div class="metric-box">
+              <p class="metric-label">Température maximale</p>
+              <p class="metric-value">
+                {{ getStats(station.idStation).max ?? '--' }} °C
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="load-more" *ngIf="displayedCount < filteredStations.length">
+    <button (click)="loadMore()">Voir plus</button>
+  </div>
+</div>

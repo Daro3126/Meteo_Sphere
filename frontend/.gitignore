@@ -1,0 +1,23 @@
+# Node.js / Angular
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+dist/
+out/
+/out-tsc
+/bazel-out
+/.angular/cache
+.sass-cache/
+
+# Coverage / Testing
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# Lock files
+/connect.lock

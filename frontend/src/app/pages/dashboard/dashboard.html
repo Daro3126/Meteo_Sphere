@@ -1,0 +1,57 @@
+<div class="dashboard-container">
+
+  <!-- Section de sélection -->
+  <div class="selection-panel">
+    
+    <div class="row">
+      <label for="region-select">Sélectionner une région :</label>
+      <select
+        id="region-select"
+        [(ngModel)]="selectedRegion"
+        (change)="onRegionChange()"
+        [disabled]="!!selectedDepartement">
+        <option [ngValue]="undefined">-- Choisir une région --</option>
+        <option *ngFor="let region of regions" [ngValue]="region">{{ region.nom }}</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label for="departement-select">Sélectionner un département :</label>
+      <select
+        id="departement-select"
+        [(ngModel)]="selectedDepartement"
+        (change)="onDepartementChange()"
+        [disabled]="!!selectedRegion">
+        <option [ngValue]="undefined">-- Choisir un département --</option>
+        <option *ngFor="let departement of departements" [ngValue]="departement">{{ departement.nom }}</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label for="stat-select">Sélectionner la statistique :</label>
+      <select id="stat-select" [(ngModel)]="selectedStat" (change)="updateChart()">
+        <option *ngFor="let s of statsOptions" [value]="s.key">{{ s.label }}</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Zone graphique toujours visible -->
+  <div class="chart-panel">
+    
+    <canvas
+      *ngIf="observations.length > 0"
+      baseChart
+      [data]="lineChartData"
+      [type]="lineChartType"
+      [options]="lineChartOptions"
+      [legend]="lineChartLegend">
+    </canvas>
+
+    <p *ngIf="observations.length === 0" class="no-data">
+      Sélectionnez une région ou un département pour afficher les données.
+    </p>
+
+  </div>
+
+</div>

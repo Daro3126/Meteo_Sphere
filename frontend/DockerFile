@@ -1,0 +1,26 @@
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --legacy-peer-deps --silent
+COPY . .
+RUN npm run build -- --configuration=production
+
+FROM httpd:2.4-alpine
+
+RUN sed -i '/LoadModule rewrite_module/s/^#//g' /usr/local/apache2/conf/httpd.conf
+RUN sed -i '/LoadModule deflate_module/s/^#//g' /usr/local/apache2/conf/httpd.conf
+RUN sed -i '/LoadModule expires_module/s/^#//g' /usr/local/apache2/conf/httpd.conf
+
+RUN mkdir -p /usr/local/apache2/conf/sites-enabled
+
+COPY httpd.conf /usr/local/apache2/conf/sites-enabled/000-default.conf
+
+RUN echo "IncludeOptional conf/sites-enabled/*.conf" >> /usr/local/apache2/conf/httpd.conf
+
+
+COPY --from=builder /app/dist/meteo-sphere/browser/ /usr/local/apache2/htdocs/
+
+
+EXPOSE 80
+
+CMD ["httpd", "-D", "FOREGROUND"]

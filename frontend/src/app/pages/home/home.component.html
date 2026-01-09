@@ -1,0 +1,58 @@
+<main class="home">
+  <section
+    class="hero"
+    style="background-image: url('https://img.freepik.com/vecteurs-libre/sky-fond-pour-videoconference_23-2148623068.jpg?semt=ais_hybrid&w=740&q=80');"
+  >
+    <div class="overlay">
+      <h1>Bienvenue sur MeteoSphere</h1>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          placeholder="Rechercher une station..."
+          [(ngModel)]="searchQuery"
+          (input)="filterStations()"
+        />
+        <ul class="autocomplete" *ngIf="filteredStations.length">
+          <li *ngFor="let station of filteredStations" (click)="selectStation(station)">
+            {{ station.name }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="station-info" *ngIf="selectedStation">
+    <h2>Station sélectionnée : {{ selectedStation.name }}</h2>
+    <p>Région : {{ selectedStation.region }}</p>
+    <p>Département : {{ selectedStation.department }}</p>
+
+    <div class="metrics">
+      <div class="metric">🌡️ Température : {{ selectedStation.temperature }}°C</div>
+      <div class="metric">💧 Humidité : {{ selectedStation.humidity }}%</div>
+      <div class="metric">🌬️ Vent : {{ selectedStation.wind }} km/h</div>
+      <div class="metric">☀️ Ensoleillement : {{ selectedStation.sunlight }}%</div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="cta-card">
+      <h2>Prêt à découvrir votre météo ?</h2>
+      <p>
+        Explorez nos stations météo et accédez aux prévisions détaillées pour votre région.
+      </p>
+      <div class="cta-buttons">
+        <button class="btn-primary" mat-button (click)="navigateTo('/liststations')">
+      <mat-icon>list</mat-icon>
+      Voir les stations
+    </button>
+    
+    <button class="btn-outline" mat-button (click)="navigateTo('/map')">
+      <mat-icon>map</mat-icon>
+      Consulter la carte
+    </button>
+        
+      </div>
+    </div>
+  </section>
+</main>

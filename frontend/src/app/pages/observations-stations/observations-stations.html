@@ -1,0 +1,52 @@
+<div class="station-detail-container">
+  <div class="station-header">
+    <h2>{{ regionName }} / {{ departementName }} / {{ station?.nom }}</h2>
+  </div>
+
+  <div class="period-select">
+    <label for="period">Choisissez une période :</label>
+    <select id="period" [(ngModel)]="selectedPeriod" (change)="updateMetrics()">
+      <option *ngFor="let p of periods" [value]="p">{{ p }}</option>
+    </select>
+  </div>
+
+  <div class="metrics-section" *ngIf="tempMetrics.length">
+    <h3>Températures</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let m of tempMetrics">
+        <p class="metric-label">{{ m.label }}</p>
+        <p class="metric-value" [ngClass]="m.colorClass">{{ m.value }} {{ m.unit ?? '' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-section" *ngIf="precipitationMetrics.length">
+    <h3>Précipitations</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let m of precipitationMetrics">
+        <p class="metric-label">{{ m.label }}</p>
+        <p class="metric-value">{{ m.value }} {{ m.unit ?? '' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-section" *ngIf="windMetrics.length">
+    <h3>Vent & Événements</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let m of windMetrics">
+        <p class="metric-label">{{ m.label }}</p>
+        <p class="metric-value">{{ m.value }} {{ m.unit ?? '' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics-section" *ngIf="otherMetrics.length">
+    <h3>Autres mesures</h3>
+    <div class="metrics-grid">
+      <div class="metric-box" *ngFor="let m of otherMetrics">
+        <p class="metric-label">{{ m.label }}</p>
+        <p class="metric-value">{{ m.value }} {{ m.unit ?? '' }}</p>
+      </div>
+    </div>
+  </div>
+</div>

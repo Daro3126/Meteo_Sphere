@@ -1,0 +1,15 @@
+# Compiled Java classes
+*.class
+
+# Build output
+target/
+bin/
+build/
+
+# Java archives
+*.jar
+*.war
+*.ear
+
+# IDE files
+*.iml

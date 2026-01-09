@@ -1,0 +1,165 @@
+.home {
+  margin-top: 0;
+  text-align: center;
+}
+
+.hero {
+  position: relative;
+  height: 70vh; 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .overlay {
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .search-bar {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    gap: 0.5rem;
+
+    input {
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      border: none;
+      width: 250px;
+      outline: none;
+    }
+
+    button {
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &:hover {
+        background: #145ca1;
+      }
+    }
+
+    
+    .default-station {
+      background-color: rgba(255, 255, 255, 0.9);
+      color: black;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      width: 250px;
+      text-align: left;
+
+      .metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.3rem;
+      }
+
+      .metric {
+        background-color: #f0f4ff;
+        padding: 0.4rem 0.6rem;
+        border-radius: 0.5rem;
+        font-size: 0.85rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    /* Liste des suggestions dynamiques */
+    .autocomplete {
+      list-style: none;
+      padding: 0;
+      margin: 0.2rem 0 0 0;
+      background: white;
+      color: black;
+      border-radius: 0 0 0.5rem 0.5rem;
+      width: 250px;
+      max-height: 150px;
+      overflow-y: auto;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+
+      li {
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #f0f4ff;
+        }
+      }
+    }
+  }
+}
+
+.station-info {
+  padding: 2rem;
+  background: #f3f3f3;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+
+    .metric {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      font-weight: 500;
+    }
+  }
+}
+.cta {
+  padding: 6rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.cta-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.6);
+  border-radius: 1rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 600px;
+  backdrop-filter: blur(10px);
+  color: #1e293b;
+}
+
+.cta h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.cta p {
+  color: #475569;
+  margin-bottom: 2rem;
+}
+
+/* ==== CTA BUTTONS ==== */
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+

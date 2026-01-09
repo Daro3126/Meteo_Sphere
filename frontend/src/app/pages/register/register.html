@@ -1,0 +1,21 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Inscription</h2>
+
+    <div class="toast" *ngIf="toastVisible" [ngClass]="toastType">{{ toastMessage }}</div>
+    <div class="form-group">
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <input type="text" [(ngModel)]="user.nom" name="nom" placeholder="Nom" required>
+      <input type="text" [(ngModel)]="user.prenom" name="prenom" placeholder="Prénom" required>
+      <input type="email" [(ngModel)]="user.mail" name="mail" placeholder="E-mail" required>
+      <input type="password" [(ngModel)]="user.motDePasse" name="motDePasse" placeholder="Mot de passe" required>
+      <input type="password" [(ngModel)]="user.confirmMotDePasse" name="confirmMotDePasse" placeholder="Confirmer mot de passe" required>
+      <button class="btn-primary" type="submit" [disabled]="registerForm.invalid">Créer un compte</button>
+    </form>
+    </div>
+    <p class="link">
+        Vous avez déja un compte ?
+        <button type="button" class="link-button" (click)="goToLogin()">Se connecter</button>
+      </p>
+  </div>
+</div>

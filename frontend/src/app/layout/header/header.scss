@@ -1,0 +1,140 @@
+.toolbar {
+  background-color: #1976d2;
+  color: white;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+
+
+.toolbar-logo {
+  display: flex;
+  flex-direction: column; /* <-- empile le logo et le nom */
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-align: center;
+  margin-right: 16px;
+}
+
+.logo {
+  height: 36px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+.app-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+/* BARRE DE RECHERCHE */
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-left: 16px;
+  width: 300px;
+  transition: background-color 0.3s ease;
+}
+
+.search-container:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.search-icon {
+  color: white;
+  margin-right: 8px;
+}
+
+.search-container input {
+  background: transparent;
+  border: none;
+  color: white;
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-container input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* NAVIGATION */
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button[mat-button] {
+  color: white;
+  font-weight: 500;
+  text-transform: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button[mat-button]:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* MENU BURGER (visible uniquement sur mobile) */
+.menu-button {
+  display: none;
+  color: white;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+  .search-container {
+    width: 200px;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    margin-right: 8px;
+  }
+
+  .nav-buttons {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    right: 0;
+    background-color: #1976d2;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease;
+  }
+
+  .nav-buttons.show {
+    display: flex;
+  }
+
+  .nav-buttons button {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 12px 16px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

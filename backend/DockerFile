@@ -1,0 +1,15 @@
+FROM maven:3.9.4-eclipse-temurin-17 AS build
+WORKDIR /app
+COPY backend/pom.xml ./pom.xml
+COPY backend/mvnw ./mvnw
+COPY backend/.mvn ./.mvn
+RUN ./mvnw dependency:go-offline -B
+COPY backend ./
+RUN ./mvnw clean package -DskipTests
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+RUN addgroup -S app && adduser -S -G app app
+USER app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -1,0 +1,52 @@
+/* Conteneur global */
+.dashboard-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 90px 40px; 
+  font-family: Arial, sans-serif;
+}
+
+/* Panel des sélections */
+.selection-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 40px; 
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  max-width: 300px; 
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+select {
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+}
+
+/* Zone graphique */
+.chart-panel {
+  min-height: 400px; 
+  border: 1px solid #ddd; 
+  border-radius: 10px;
+  background: #fafafa;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Style du message à l’intérieur du cadre */
+.chart-empty {
+  color: #888;
+  font-style: italic;
+}

@@ -1,0 +1,51 @@
+<mat-toolbar color="primary" class="toolbar">
+
+  <!-- MENU BURGER -->
+  <button mat-icon-button class="menu-button" (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <!-- LOGO -->
+  <span class="toolbar-logo">
+    <img src="../../../assets/images/logo.jpg" alt="Logo" class="logo">
+    <span class="app-name">Météo Sphère</span>
+  </span>
+
+
+  <span class="spacer"></span>
+
+  <!-- NAV -->
+  <div class="nav-buttons" [class.show]="menuOpen">
+
+    <button mat-button (click)="navigateTo('/home')">
+      <mat-icon>home</mat-icon>
+      Accueil
+    </button>
+
+    <button mat-button (click)="navigateTo('/liststations')">
+      <mat-icon>list</mat-icon>
+      Liste des stations
+    </button>
+
+    <button mat-button (click)="navigateTo('/map')">
+      <mat-icon>map</mat-icon>
+      Carte
+    </button>
+
+    <button mat-button (click)="navigateTo('/dash')">
+      <mat-icon>dashboard</mat-icon>
+      Tableau de bord
+    </button>
+
+    <button mat-button (click)="navigateTo('/profil')">
+      <mat-icon>account_circle</mat-icon>
+      Profil
+    </button>
+
+    
+
+  </div>
+
+</mat-toolbar>
+
+<router-outlet></router-outlet>

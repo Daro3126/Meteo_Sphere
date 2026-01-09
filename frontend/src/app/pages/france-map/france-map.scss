@@ -1,0 +1,12 @@
+.france-map {
+  width: 100%;
+  height: 600px; // tu peux ajuster la hauteur
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Légende Leaflet */
+.leaflet-control.legend {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}

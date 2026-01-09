@@ -1,0 +1,97 @@
+.footer {
+  background-color: #1565c0; /* légèrement plus foncé que le header */
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  bottom: 0;
+  position: relative; /* ou 'fixed' si tu veux qu’il soit toujours visible */
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  gap: 16px;
+}
+
+/* Logo et nom */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  text-align: center;
+}
+
+.footer-logo {
+  height: 36px;
+  margin-bottom: 4px;
+}
+
+.footer-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Liens rapides */
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.footer-links a:hover {
+  color: #bbdefb;
+}
+
+/* Infos bas de page */
+.footer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  opacity: 0.9;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.separator {
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+
+  .footer-logo {
+    height: 30px;
+  }
+
+  .footer-title {
+    font-size: 13px;
+  }
+}
